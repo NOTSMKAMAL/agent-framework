@@ -20,6 +20,9 @@ jobs:
   secret-scan:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read   # gitleaks-action lists a pull request's commits through the API
     steps:
       - uses: actions/checkout@v4
         with:

@@ -3,6 +3,11 @@
 Versions follow semver: a MAJOR bump changes or removes a rule ID or a file projects rely on; MINOR
 adds rules, skills or packs; PATCH fixes wording. Rule IDs are never reused.
 
+## 0.2.1 (2026-12-17)
+- `security.yml`: the secret-scan job now has `pull-requests: read`. Without it gitleaks-action failed
+  on every pull request with "403 Resource not accessible by integration" before scanning anything
+  (found on Fridgy PR #12).
+
 ## 0.2.0 (2026-12-17)
 Design system, aimed at landing a design in a few rounds without the generic "AI look".
 - New `core/DESIGN.md`: D-1 to D-14. Brief before pixels, the spec as the only source of tokens,

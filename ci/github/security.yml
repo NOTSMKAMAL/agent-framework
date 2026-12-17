@@ -1,0 +1,43 @@
+# agent-framework: security gate (SEC-3, SEC-4, SEC-12, SEC-17).
+# Copied to .github/workflows/security.yml by the installer.
+# gitleaks-action needs no license key for repos owned by a personal GitHub account; an organization
+# repo needs a free key in the GITLEAKS_LICENSE secret.
+# If the first run fails on old findings: rotate any real secret first (SEC-4), then fix or record
+# each finding in the Project section's Known issues. Never disable the job (R-15).
+name: security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 9 * * 1"   # weekly, catches newly published vulnerabilities
+
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history, so old leaks are found too
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  dependency-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: Audit app dependencies
+        run: npm audit --audit-level=high
+      - name: Audit functions dependencies
+        if: hashFiles('functions/package-lock.json') != ''
+        run: npm audit --audit-level=high --prefix functions

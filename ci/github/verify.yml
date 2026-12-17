@@ -1,0 +1,38 @@
+# agent-framework: verify gate (SEC-17). Copied to .github/workflows/verify.yml by the installer.
+# Node projects. Reads the Node version from .node-version. Steps whose npm script doesn't exist
+# are skipped (--if-present); add the scripts to package.json so every gate actually runs.
+name: verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Install from lockfile
+        run: npm ci
+      - name: Install functions from lockfile
+        if: hashFiles('functions/package-lock.json') != ''
+        run: npm ci --prefix functions
+      - name: Lint
+        run: npm run lint --if-present
+      - name: Type check
+        run: npm run typecheck --if-present
+      - name: Test
+        run: npm test --if-present

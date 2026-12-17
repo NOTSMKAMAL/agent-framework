@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# agent-framework pre-commit hook (SEC-1, SEC-3). Installed to .githooks/pre-commit;
+# enable once per clone with:  git config core.hooksPath .githooks
+# 1) Blocks staging of common secret files even when no scanner is installed.
+# 2) Runs gitleaks on staged changes when gitleaks is installed (recommended).
+set -u
+
+blocked='(^|/)(\.env(\.[^/]*)?|\.secret\.local|[^/]*\.(pem|p8|p12|key|keystore|jks)|service-account[^/]*\.json)$'
+allowed='(^|/)\.env\.example$'
+
+bad=$(git diff --cached --name-only --diff-filter=ACMR | grep -E "$blocked" | grep -Ev "$allowed" || true)
+if [ -n "$bad" ]; then
+  echo "pre-commit: blocked possible secret file(s) from being committed (SEC-1):" >&2
+  echo "$bad" | sed 's/^/  /' >&2
+  echo "Unstage with: git restore --staged <file>. If a file is truly safe, ask the owner." >&2
+  exit 1
+fi
+
+if command -v gitleaks >/dev/null 2>&1; then
+  if gitleaks git --help >/dev/null 2>&1; then
+    gitleaks git --staged --redact --no-banner || { echo "pre-commit: gitleaks found a possible secret (SEC-3)." >&2; exit 1; }
+  else
+    gitleaks protect --staged --redact --no-banner || { echo "pre-commit: gitleaks found a possible secret (SEC-3)." >&2; exit 1; }
+  fi
+else
+  echo "pre-commit: gitleaks not installed; only file-name checks ran. Install: https://github.com/gitleaks/gitleaks" >&2
+fi
+exit 0

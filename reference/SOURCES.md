@@ -35,6 +35,15 @@ context.
 | S-9 scaling arithmetic (400 vs 90,000) | Lec 8 & 11, Instagram follow-recommendation scaling example |
 | "Measure first, then optimize" | Lec 8, "Ask and calculate before design" |
 
+## Design rules (core/DESIGN.md), added in v0.2.0
+| Rule(s) | Source (adapted in our own words; licenses permit reuse with attribution) |
+|---|---|
+| D-3 platform modes, D-10 anti-pattern catalog, D-14 polish idea | Impeccable, Paul Bakaus — https://github.com/pbakaus/impeccable (Apache-2.0) |
+| D-4 to D-7 reference → stills → fresh critic → owner approval loop | cook, Leon Lin — https://github.com/Leonxlnx/cook (MIT) |
+| D-13 corrections become written rules; D-12 motion review | Emil Kowalski's skills (`learn-taste`, `review-animations`) — https://github.com/emilkowalski/skills (MIT) |
+| Spec section order and token-first spec | Google Labs DESIGN.md format — https://github.com/google-labs-code/design.md (Apache-2.0, alpha) |
+| D-3, D-8, D-9 | Apple Human Interface Guidelines; Material 3; WCAG 2.2 |
+
 ## Reading list
 - CS 180 Lec 1–16 (UC Riverside, Qian Zhang)
 - *Software Engineering at Google*, Ch. 1 — time, scale, trade-offs; Hyrum's Law

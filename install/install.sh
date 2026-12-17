@@ -60,7 +60,7 @@ echo "agent-framework v$VERSION -> $P ($([ $UPDATE -eq 1 ] && echo update || ech
 # 1. Framework files (fully managed: replaced on every run)
 run rm -rf "$FW"
 run mkdir -p "$FW/packs"
-for d in core reference agents templates; do run cp -R "$SRC/$d" "$FW/$d"; done
+for d in core reference agents templates scripts; do run cp -R "$SRC/$d" "$FW/$d"; done
 run cp "$SRC/VERSION" "$FW/VERSION"
 run cp "$SRC/packs/README.md" "$FW/packs/README.md"
 for pk in "${PACK_LIST[@]:-}"; do [ -n "$pk" ] && run cp -R "$SRC/packs/$pk" "$FW/packs/$pk"; done
@@ -141,8 +141,10 @@ if [ $CI -eq 1 ]; then
   run mkdir -p "$P/.github/workflows" "$P/.githooks"
   for wf in verify security; do
     t="$P/.github/workflows/$wf.yml"
-    if [ ! -f "$t" ] || grep -q '^# agent-framework' "$t"; then run cp "$SRC/ci/github/$wf.yml" "$t"; note "CI -> .github/workflows/$wf.yml"
-    else note "SKIPPED .github/workflows/$wf.yml (exists and isn't managed by the framework)"; fi
+    if [ -f "$t" ] && grep -q '^# agent-framework' "$t"; then run cp "$SRC/ci/github/$wf.yml" "$t"; note "CI -> .github/workflows/$wf.yml (updated)"
+    elif [ -f "$t" ]; then note "SKIPPED .github/workflows/$wf.yml (exists and isn't managed by the framework)"
+    elif [ $UPDATE -eq 1 ]; then note "not adding .github/workflows/$wf.yml on update (the project removed or never had it)"
+    else run cp "$SRC/ci/github/$wf.yml" "$t"; note "CI -> .github/workflows/$wf.yml"; fi
   done
   h="$P/.githooks/pre-commit"
   if [ ! -f "$h" ] || grep -q 'agent-framework' "$h"; then run cp "$SRC/ci/hooks/pre-commit" "$h"; run chmod +x "$h"; note "hook -> .githooks/pre-commit (enable: git config core.hooksPath .githooks)"

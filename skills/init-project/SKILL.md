@@ -15,7 +15,8 @@ tests, lint, types, secret scanning and dependency audit run in CI.
 3. Team: which agents, which lanes, who reviews security (M-6, M-16)?
 4. Will it handle user accounts, personal data, payments or AI features? (decides sensitive paths
    and which packs apply)
-5. Is there a design spec yet? (M-17)
+5. Is there a design spec yet? (M-17) If the project has a UI and no spec, run `design-brief`
+   before any screen is built (D-1).
 
 ## Build, in this order
 1. Branch `<agent>/init` (M-1).

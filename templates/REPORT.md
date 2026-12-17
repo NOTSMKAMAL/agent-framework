@@ -34,7 +34,13 @@ Approach, and the alternative rejected:
 Rules touched, and how each is met (file:line), or "No sensitive paths touched."
 Security review needed before merge (SEC-14)? yes / no
 
-## 8. Files to stage (only if git is read-only for this agent)
+## 8. Design (UI changes only; D-5, D-13, D-14)
+- Screenshots of every changed screen and state, beside the reference (or "not captured" and why):
+- Polish made without a spec change (each item, file:line):
+- Design changes needed (proposed spec edits, not made):
+- Taste log entries added:
+
+## 9. Files to stage (only if git is read-only for this agent)
 ```
 git add -- <file> <file> ...
 ```

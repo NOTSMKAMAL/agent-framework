@@ -65,3 +65,5 @@ the owner and agents are, and what each agent's lane is. Rule IDs never change o
   the only source for visual decisions once the owner marks it LOCKED. The theme in code matches its
   tokens exactly. Nobody invents colors, sizes, fonts, icons or layouts that are not in the spec; if
   something is missing, stop and ask. A visual change goes into the spec first, with approval.
+  **Polish** that only uses what the spec already has is allowed without a spec change and is listed
+  in the report; see D-14 in `core/DESIGN.md` for the exact line between polish and design change.

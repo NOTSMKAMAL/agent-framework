@@ -1,0 +1,79 @@
+# Design rules (D-1 to D-14)
+
+Why these exist: redesign churn is the most expensive failure in AI-built apps. An agent asked for
+"a modern design" fills every gap with the same defaults every other agent uses (the "AI slop" look),
+the owner rejects it, and the loop repeats at full price. These rules move the decisions to the start,
+show real screens early, and turn every correction into a written rule so it never has to be made
+twice. They apply to every agent that designs or builds UI, and to the owner's reviews.
+
+Sources (adapted, not copied): Impeccable (Apache-2.0, pbakaus/impeccable) for the anti-pattern
+catalog and platform modes; cook (MIT, Leonxlnx/cook) for the reference → stills → fresh critic →
+owner approval loop; Emil Kowalski's skills (MIT) for turning corrections into rules ("learn-taste")
+and animation review; Google's DESIGN.md format (Apache-2.0) for the spec's section order; Apple
+Human Interface Guidelines, Material 3 and WCAG 2.2 for platform and accessibility floors.
+
+## Decide before drawing
+- **D-1 No pixels before an approved design brief.** Before any visual work, the owner approves a
+  brief (skill `design-brief`, template `templates/DESIGN_BRIEF.md`): product and user, platform,
+  **3 references with what to take from each**, **2 anti-references with what to avoid**, 3 mood
+  words, the one primary action per screen, and a must / never list. "Make it modern" is not a brief.
+- **D-2 The spec is the single source of truth.** The design spec (template `DESIGN_SPEC.md`) holds
+  the tokens (color, type, spacing, radius, elevation, motion) as exact values, plus components,
+  screens and states. Tokens are normative; prose explains them. Code reads tokens from one theme
+  file. Screens never contain raw colors, font sizes or spacing values (check:
+  `.agents/framework/scripts/check-design-tokens.sh`).
+- **D-3 Platform conventions are the default.** iOS apps follow the Apple Human Interface Guidelines
+  (navigation, sheets, safe areas, system gestures, Dynamic Type, haptics); Android follows Material 3.
+  Breaking a convention is a spec decision with a reason, never an accident. No iOS app in Android
+  clothing, or the reverse.
+
+## Show, then approve
+- **D-4 Reference screen first.** Build one representative screen completely (all states) and get
+  the owner's approval before building the rest. The rest then copies its decisions.
+- **D-5 Every round ends with screenshots next to the reference.** A design round is: build →
+  capture the screens (simulator, device, or web preview labeled as such) → put them side by side
+  with the reference → review (D-6) → owner decides. Describing a screen is not showing it (R-11).
+- **D-6 The author never grades its own design.** Review comes from a fresh reviewer (skill
+  `design-review`, role `design-reviewer`) that did not build it, and approval only from the owner.
+  An agent's own "this matches the reference" is not evidence.
+- **D-7 Two rounds, then stop.** If a screen still misses after two rounds, stop iterating on pixels.
+  Find what the brief or spec failed to say, fix the spec (owner approves), then build again. A third
+  blind round is the churn these rules exist to prevent (compare R-29).
+
+## Quality floor
+- **D-8 Every state is designed.** Loading, empty, error, offline, partial data, success; the longest
+  realistic text and the largest numbers; the largest accessibility text size; keyboard open; the
+  smallest and largest supported screens. A screen with only its happy path is unfinished.
+- **D-9 Accessibility floor.** Text contrast at least 4.5:1 (3:1 for large text and meaningful
+  icons), computed from the tokens; touch targets at least 44×44 pt (iOS) or 48×48 dp (Android);
+  every control labeled; meaning never carried by color alone; Reduce Motion respected.
+- **D-10 No AI-slop defaults.** These are banned unless the spec explicitly chooses one, with a reason:
+  - purple, violet or indigo-to-blue gradients; gradient text; neon or "dark glow" accents; radial halos
+  - a thick colored stripe on one side of a card; glassmorphism stacked on glassmorphism
+  - grids of identical cards (icon in a rounded tile + heading + two lines), repeated for everything
+  - the "hero metric" block (huge number, small label, gradient accent) used as decoration
+  - pure `#000000` or `#FFFFFF` surfaces with no tint; gray text on colored backgrounds
+  - one spacing value everywhere; everything centered; equal visual weight for every element
+  - bouncy or elastic easing; animation with no purpose; motion that ignores Reduce Motion
+  - emoji used as icons; mixed icon sets; a new font the spec didn't name
+  - placeholder copy ("Welcome back!", "Unlock your potential", lorem ipsum), title-case everywhere
+  - decorative 3D blobs, stock illustrations or mesh backgrounds the brief didn't ask for
+  For a new project the brief also picks a typeface deliberately; Inter, Roboto, Arial or the system
+  font "because it's the default" is a slop signal (a locked spec that chose one is fine).
+- **D-11 Copy is design.** Buttons are verbs ("Save item", not "Submit"); errors say what happened and
+  what to do next; empty states say how to fill them; sentence case.
+- **D-12 Motion explains change.** Durations and curves come from the spec; every animation has a
+  reason (where something came from, what changed, what to do next); Reduce Motion gets a non-moving
+  alternative.
+
+## Keep it fixed
+- **D-13 Corrections become rules.** When the owner corrects a design ("too cramped", "that green is
+  wrong", "never use cards here"), the agent writes the correction into the spec's **Taste log** in
+  the same branch, as a rule with the date, and fixes every place it applies. The same correction is
+  never needed twice.
+- **D-14 Polish versus design change** (refines M-17). **Polish** uses only what the spec already has:
+  aligning to the spacing scale, using an existing token or component instead of a one-off, adding a
+  missing state using existing components, fixing copy, contrast or touch targets within the tokens.
+  The coding agent may polish without a spec change and lists every polish item in its report.
+  **Design change** is anything new: a color, size, font, icon, component, layout or interaction the
+  spec doesn't have. It goes into the spec first, with the owner's approval, then into code.

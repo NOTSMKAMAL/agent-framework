@@ -6,7 +6,8 @@ here (M-15). Project facts are in the **Project** section below this block.
 
 Full text, opened only when needed:
 `.agents/framework/core/RULES.md` (M rules) · `.agents/framework/core/SECURITY.md` (SEC rules) ·
-`.agents/framework/core/MCP_POLICY.md` · `.agents/framework/reference/CS180.md` (R rules, workflow,
+`.agents/framework/core/MCP_POLICY.md` · `.agents/framework/core/DESIGN.md` (D rules) ·
+`.agents/framework/reference/CS180.md` (R rules, workflow,
 quality, testing, architecture, debugging) · templates in `.agents/framework/templates/` ·
 skills in `.agents/skills/`.
 
@@ -55,6 +56,8 @@ At most 3 attempts per approach, then stop and re-diagnose (R-29).
 | onboard-project | Adopting this framework in an existing repository |
 | init-project | Starting a new project with this framework |
 | release-check | Before a release, store submission or production deploy |
+| design-brief | Before any new design, redesign, or when the owner says a design "isn't it" |
+| design-review | After UI work and before asking the owner to approve a screen |
 
 ## Rules (IDs are stable; cite them, e.g. "R-7", "SEC-2")
 **Understand before acting:** R-1 read before writing · R-2 find the owning module ·
@@ -85,6 +88,14 @@ M-12 keep the Project section true · M-13 use the project's toolchain versions 
 M-14 run the Project's verify commands before "done" · M-15 rules change only with owner approval ·
 M-16 a second agent reviews escalations and sensitive paths · M-17 the design spec is locked.
 
+**Design (D):** D-1 no pixels before an approved brief (3 references, 2 anti-references) ·
+D-2 the spec's tokens are the only source; no raw values in screens · D-3 platform conventions by
+default · D-4 one reference screen approved first · D-5 every round ends with screenshots beside the
+reference · D-6 the author never grades its own design; the owner approves · D-7 two rounds, then fix
+the spec instead · D-8 every state designed · D-9 accessibility floor · D-10 no AI-slop defaults ·
+D-11 copy is design · D-12 motion explains change · D-13 every correction goes into the Taste log ·
+D-14 polish (existing tokens) is allowed; anything new changes the spec first.
+
 **Security (SEC):** SEC-1 secrets only in a secret manager or git-ignored files · SEC-2 never reveal
 a secret value · SEC-3 prove a file is ignored before it holds a secret; check staged changes ·
 SEC-4 exposed means compromised: rotate first · SEC-5 every endpoint authenticates first; identity
@@ -110,7 +121,9 @@ randomness, parameterized queries, no eval of untrusted input.
 before/after test counts. 4. Not verified, with exact manual checks (screen or step, action,
 expected result). 5. Debt and follow-ups. 6. Others' changes noticed, other-lane issues.
 7. Security: which SEC rules the change touches and how each is met (file:line), or "no
-sensitive paths touched". 8. If git is read-only for you: the exact files to stage.
+sensitive paths touched". 8. UI changes: screenshots beside the reference, polish made, design
+changes proposed, Taste log entries (D-5, D-13, D-14). 9. If git is read-only for you: the exact
+files to stage.
 
 ## Definition of Done
 Acceptance criteria demonstrated by tests · suite green before and after · lint and types clean,

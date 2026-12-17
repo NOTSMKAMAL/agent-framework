@@ -1,50 +1,80 @@
 # <Project> Design Spec v0.1
 
-> **Status: DRAFT.** When the owner marks it **LOCKED**, M-17 applies: nothing visual is invented
-> or changed in code unless this file changes first, with the owner's approval.
-> References (screenshots, prototypes) live in `docs/design/reference/`. If they disagree with this
-> file, this file wins.
+> **Status: DRAFT.** Becomes **LOCKED** when the owner approves the reference screen on screen (D-4).
+> Once locked, M-17 and D-14 apply: polish within these tokens is allowed; anything new changes this
+> file first, with the owner's approval.
+> Brief: `docs/design/DESIGN_BRIEF.md`. References: `docs/design/reference/`. If a reference and this
+> file disagree, this file wins.
+> Sections 1–8 follow the order of Google's DESIGN.md format, so the file can later be linted with
+> its tools; tokens are normative, prose explains them.
 
-## 0. Goal and scope
-What this version of the design covers, and what is deliberately out of scope.
+## 1. Overview
+Product, user, platform (D-3), mood words, the reference screen, and 3–6 principles that decide close
+calls (for example "expiry is the loudest thing on every food row").
 
-## 1. Principles
-3–6 rules that decide close calls (for example "status is never shown by color alone").
+### References
+| Reference | Take exactly this | File |
+|---|---|---|
+|  |  |  |
 
-## 2. Tokens (the theme file must match exactly)
-### Colors
+### Anti-references
+| Anti-reference | Avoid exactly this |
+|---|---|
+|  |  |
+
+## 2. Colors (the theme file must match exactly)
 | Token | Value | Use |
 |---|---|---|
 |  |  |  |
 
-### Type
-| Role | Size / line height | Weight | Notes |
+Contrast pairs actually used (computed, D-9):
+| Text token | Background token | Ratio | Passes |
 |---|---|---|---|
 |  |  |  |  |
 
-### Spacing, radius, elevation, motion
-- Spacing scale:
-- Radius:
-- Shadows:
-- Motion (durations, Reduce Motion behavior):
+## 3. Typography
+| Role | Family | Size / line height | Weight | Notes |
+|---|---|---|---|---|
+|  |  |  |  |  |
+Dynamic Type behavior:
 
-### Icons
-Source and the single component every screen uses:
+## 4. Layout
+- Spacing scale (the only allowed values):
+- Grid, margins, safe areas:
+- Minimum touch target: 44 pt (iOS) / 48 dp (Android)
 
-## 3. Screens
-One subsection per screen: layout, components, every state (loading, empty, error, success), and
-interactions. Link the reference image.
+## 5. Elevation and depth
+Shadows, overlays, sheets, blur (and where each is allowed):
 
-## 4. Shared components
-The list every screen is built from; no one-off styling.
+## 6. Shapes
+Radius scale and where each applies; icon set, sizes, and the single icon component:
 
-## 5. Accessibility
-Contrast targets, touch targets, labels, Reduce Motion, dynamic type.
+## 7. Components
+Every screen is built from these; no one-off styling. For each: purpose, variants, states (default,
+pressed, disabled, loading, error), tokens used.
 
-## 6. Data the design needs
+## 8. Do's and Don'ts
+- Do:
+- Don't: (include the D-10 bans that matter for this product and every anti-reference)
+
+## 9. Screens
+One subsection per screen: purpose, the one primary action, layout, components, copy (D-11), motion
+(D-12), and every state (D-8): loading, empty, error, offline, partial, long text, large numbers, max
+text size, keyboard open, small and large screens. Link the reference image.
+
+## 10. Motion
+Durations, curves, what animates and why, Reduce Motion alternatives.
+
+## 11. Data the design needs
 Fields or logic the screens depend on (these become briefs for the coder).
 
+## 12. Taste log (D-13)
+Every correction the owner has made, as a rule. Agents read this before any UI work.
+| Date | Rule | Applies to | Came from |
+|---|---|---|---|
+|  |  |  |  |
+
 ## Changelog
-| Date | Change | Approved by |
-|---|---|---|
-|  |  |  |
+| Date | Version | Change | Approved by |
+|---|---|---|---|
+|  |  |  |  |

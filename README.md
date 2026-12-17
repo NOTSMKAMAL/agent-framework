@@ -15,13 +15,16 @@ core/CORE.md          The always-read rules. Installed as the managed block at t
 core/RULES.md         Multi-agent rules M-1 to M-17 (full text).
 core/SECURITY.md      Security rules SEC-1 to SEC-18 (full text).
 core/MCP_POLICY.md    Rules for connecting MCP servers (MCP-1 to MCP-9).
+core/DESIGN.md        Design rules D-1 to D-14: brief first, no AI-slop defaults, screenshots and
+                      owner approval every round, corrections kept in a Taste log.
 reference/CS180.md    Full CS180 framework: R-1 to R-41, workflow, quality, testing, architecture,
                       debugging, git, structural oracles, Definition of Done.
 reference/SOURCES.md  Which lecture each rule comes from.
-skills/               15 skills in the open Agent Skills format (SKILL.md).
-agents/               Reviewer roles: code, security, accessibility, reality check.
+skills/               17 skills in the open Agent Skills format (SKILL.md).
+agents/               Reviewer roles: code, security, accessibility, design, reality check.
 templates/            PROJECT (the per-repo half of AGENTS.md), TASK_BRIEF, REPORT,
-                      REVIEW_CHECKLIST, DEBUG_LOG, ADR, DESIGN_SPEC.
+                      REVIEW_CHECKLIST, DEBUG_LOG, ADR, DESIGN_BRIEF, DESIGN_SPEC.
+scripts/              check-design-tokens.sh (raw colors outside the theme file).
 packs/                Opt-in stack and service knowledge, plus a catalog of every tool and MCP
                       server reviewed (active, available, skipped, with reasons).
 ci/                   GitHub Actions (verify, security) and a pre-commit secret hook.

@@ -1,0 +1,48 @@
+---
+name: design-review
+description: Review built UI against the design spec, the references and the anti-slop rules, with screenshots and a scored findings list, then sort fixes into polish versus design change. Use after any UI change, before asking the owner to approve a screen, and for a design pass over an existing app.
+---
+
+# Design review (D-5 to D-14)
+
+Run this as a **fresh reviewer**, not the agent that built the screen (D-6). Read-only: report
+findings; fixes go back to the builder (M-7).
+
+## 1. Gather
+- The spec (tokens, components, screens, Do's and Don'ts, Taste log) and the theme file.
+- The references named in the spec or brief, and the screens being reviewed.
+- **Screenshots** of every reviewed screen in its states. Take them yourself if you can run the app
+  (simulator, device, or web preview, labeled as such); otherwise ask the owner for them and review
+  the code meanwhile. Note which findings could only be checked on a device (R-41).
+
+## 2. Deterministic checks first
+- Raw values in screens: `bash .agents/framework/scripts/check-design-tokens.sh <theme-file> <ui-dirs...>`.
+- Theme file versus spec tokens: every value matches exactly (M-17).
+- Contrast of every text/background pair used, computed from the tokens (D-9).
+- Touch-target sizes from the styles (44 pt iOS, 48 dp Android).
+
+## 3. Review each screen against
+1. **Reference match:** layout, hierarchy, density and mood versus the reference screen. Say what
+   differs, side by side, not "looks close".
+2. **Spec match:** only spec tokens and components; nothing invented (M-17).
+3. **Platform conventions** (D-3): navigation, sheets, safe areas, gestures, Dynamic Type, haptics.
+4. **Hierarchy:** one primary action that wins; spacing from the scale; alignment; type scale.
+5. **States** (D-8): loading, empty, error, offline, partial, long text, huge numbers, max text
+   size, keyboard open, smallest and largest screens.
+6. **Slop list** (D-10), item by item.
+7. **Copy** (D-11) and **motion** (D-12).
+8. **Taste log** (D-13): every past correction still holds.
+9. **Accessibility** (D-9); for depth, also run the `accessibility-auditor` role.
+
+## 4. Score and report
+Score 0–3 per area (0 broken, 1 weak, 2 good, 3 matches the reference). The score is input for the
+owner, never approval (D-6). Then list findings, most damaging first, each with:
+- screen and state, file:line, what's wrong, which rule or reference it breaks
+- the smallest fix, labeled **Polish** (uses existing tokens and components; the coder may do it) or
+  **Design change** (needs a spec update and the owner's approval first) per D-14
+
+End with: what was checked on screenshots versus code only, the manual checks for the owner, and any
+correction that should go into the Taste log.
+
+If a screen fails the same area for the second time, don't propose a third pixel round: name the gap
+in the brief or spec that keeps causing it (D-7).

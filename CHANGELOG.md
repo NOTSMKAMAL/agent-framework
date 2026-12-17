@@ -3,6 +3,22 @@
 Versions follow semver: a MAJOR bump changes or removes a rule ID or a file projects rely on; MINOR
 adds rules, skills or packs; PATCH fixes wording. Rule IDs are never reused.
 
+## 0.2.0 (2026-12-17)
+Design system, aimed at landing a design in a few rounds without the generic "AI look".
+- New `core/DESIGN.md`: D-1 to D-14. Brief before pixels, the spec as the only source of tokens,
+  platform conventions, reference screen first, screenshots every round, no self-grading, two rounds
+  then fix the spec, every state, accessibility floor, an AI-slop ban list, copy and motion rules,
+  corrections recorded in a Taste log, and the line between polish and design change.
+- M-17 now allows polish that uses only existing tokens and components (details in D-14).
+- New skills `design-brief` and `design-review`; new role `design-reviewer`.
+- New template `DESIGN_BRIEF.md`; `DESIGN_SPEC.md` rewritten (references, anti-references, contrast
+  table, states, Taste log; section order follows Google's DESIGN.md format).
+- New `scripts/check-design-tokens.sh`: lists raw colors in UI code outside the theme file.
+- Report gains a design item (screenshots, polish made, design changes proposed, Taste log).
+- Packs catalog: 18 design tools and component libraries reviewed, with cost, license and fit.
+- Installer copies `scripts/` into `.agents/framework/scripts/`, and `--update` no longer re-adds a CI
+  workflow the project removed (it refreshes only framework-managed workflows that exist).
+
 ## 0.1.1 (2026-12-17)
 - Installer: a second backup is named `<file>.<timestamp>.bak`, so `*.bak` in .gitignore still
   covers it. Found while installing into Fridgy, which already had a `CLAUDE.md.bak`.

@@ -51,7 +51,7 @@ run() { if [ $DRY -eq 1 ]; then echo "  [dry-run] $*"; else "$@"; fi; }
 note() { echo "  $*"; }
 backup() { # backup <file>: copies to <file>.bak (or .bak.<timestamp> if .bak exists)
   local f="$1" b="$1.bak"
-  [ -e "$b" ] && b="$1.bak.$(date +%Y%m%d%H%M%S)"
+  [ -e "$b" ] && b="$1.$(date +%Y%m%d%H%M%S).bak"   # keep the .bak suffix so *.bak stays ignored
   run cp "$f" "$b"; note "backed up $(basename "$f") -> $(basename "$b")"
 }
 

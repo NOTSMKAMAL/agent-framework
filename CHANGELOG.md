@@ -3,6 +3,10 @@
 Versions follow semver: a MAJOR bump changes or removes a rule ID or a file projects rely on; MINOR
 adds rules, skills or packs; PATCH fixes wording. Rule IDs are never reused.
 
+## 0.1.1 (2026-12-17)
+- Installer: a second backup is named `<file>.<timestamp>.bak`, so `*.bak` in .gitignore still
+  covers it. Found while installing into Fridgy, which already had a `CLAUDE.md.bak`.
+
 ## 0.1.0 (2026-12-17)
 First agent-neutral release, built from the CS180 framework (ClaudeCodeRules) and the Fridgy rules.
 - AGENTS.md is the single entry point for every agent; CLAUDE.md imports it, Gemini CLI is pointed at it.

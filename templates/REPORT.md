@@ -40,7 +40,9 @@ Security review needed before merge (SEC-14)? yes / no
 - Design changes needed (proposed spec edits, not made):
 - Taste log entries added:
 
-## 9. Files to stage (only if git is read-only for this agent)
+## 9. Commands for the owner (M-5: agents never commit or push)
 ```
 git add -- <file> <file> ...
+git commit -m "<message>"
+git push -u origin <branch>
 ```

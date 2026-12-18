@@ -3,6 +3,14 @@
 Versions follow semver: a MAJOR bump changes or removes a rule ID or a file projects rely on; MINOR
 adds rules, skills or packs; PATCH fixes wording. Rule IDs are never reused.
 
+## 0.3.0 (2026-12-17)
+**Breaking:** M-5 now forbids every git write by agents (commit, push, merge, rebase, reset, stash,
+tag, branch create or delete), on any branch. Agents end each report with the exact commands and the
+owner runs them. Replaces the 0.1 allowance to commit on an agent branch. Owner's decision after an
+agent committed on his machine.
+- CORE: R-31 and M-5 index lines, a new "Never, at all" list, report item 9 is now "Commands for the
+  owner". REPORT template and `ship` skill updated to match.
+
 ## 0.2.2 (2026-12-17)
 - D-15 to D-18: say it once and one control per job; walk every screen with real edge data (dates in
   another year, quantity 1, missing fields); actions where the platform puts them; review the spec

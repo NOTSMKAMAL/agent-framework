@@ -18,7 +18,7 @@ with evidence, not assertion. Anything unchecked is reported as unfinished. Neve
 5. If any changed path is in Project → Sensitive paths, say that a security review by another agent
    is required before merge (SEC-14, M-16).
 
-## Produce, without committing unless your rules allow it (M-5)
+## Produce (never commit or push yourself; the owner runs the commands, M-5)
 - Commit message(s): imperative subject under about 70 characters; body says why.
 - PR description: what, why, how verified, what is not covered (R-39).
 - The standard report (`templates/REPORT.md`), including the files to stage if git is read-only.

@@ -8,18 +8,22 @@ the owner and agents are, and what each agent's lane is. Rule IDs never change o
 - **M-1 Branch names carry the agent.** `<agent>/<short-task>`, for example `codex/fix-scanner`,
   `gemini/home-layout`, `claude/security-review`, `cursor/list-screen`. One task per branch;
   branches are short-lived. A human's branches use the owner's handle.
-- **M-2 Start from an up-to-date default branch.** Pull it, then branch. Never commit directly to
-  the default branch (`main` unless Project says otherwise).
+- **M-2 Start from an up-to-date default branch.** The owner pulls it and creates the branch (M-5).
+  Nothing is ever committed directly to the default branch (`main` unless Project says otherwise).
 - **M-3 One working folder per agent working at the same time.** When two agents code in parallel,
   each gets its own `git worktree` of the repository. Never switch branches, edit files or run git
   commands in another agent's folder. Install dependencies in your own folder.
 - **M-4 No file overlap between open branches.** Before editing, list the files touched by other
   agents' open branches (`git diff --name-only <default>...<branch>`). If your task needs one of
   them, stop and report; do not edit it.
-- **M-5 Commit only to your own branch.** This narrows R-31: an agent may commit to its own
-  `<agent>/*` branch when its task is done. It never merges, rebases or pushes the default branch or
-  another agent's branch; the owner merges. If git is read-only in your environment, leave changes
-  uncommitted and list the exact files to stage in the report.
+- **M-5 The owner runs every git write.** Agents never run a git command that changes the
+  repository or the remote: no commit, push, merge, rebase, reset, stash, tag, cherry-pick or branch
+  creation or deletion, on any branch, even when the environment allows it and even to "save work".
+  Read-only git is fine (`status`, `diff`, `log`, `branch --show-current`, `ls-files`). To start a
+  task, ask the owner to run `git switch -c <agent>/<task>`. To finish, end the report with the exact
+  commands for the owner to run (`git add -- <files>`, `git commit -m "<message>"`,
+  `git push -u origin <branch>`). Changed 2026-12-17 by the owner; it replaces the earlier allowance to
+  commit on an agent branch.
 
 ## Lanes
 - **M-6 Stay in your lane.** The Project section defines lanes (for example: one agent writes code,

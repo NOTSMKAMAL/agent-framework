@@ -36,7 +36,11 @@ Write or update the design spec (template `templates/DESIGN_SPEC.md`):
 - Do's and Don'ts from the must / never list and the anti-references, plus the D-10 bans that apply.
 - Choose the **reference screen** (D-4): the one that exercises the most components.
 
-## 4. Gate
+## 4. Walk it (D-16) and review it (D-18)
+Write the edge-data walkthrough for every screen and run `design-review` in spec mode. Fix the spec
+until each screen says each fact once, has one control per job, and reads clearly with real data.
+
+## 5. Gate
 Stop for the owner's approval of the brief and spec. Status stays DRAFT until the reference screen
 is approved on screen (D-4, D-5); then the owner marks it LOCKED.
 

@@ -1,4 +1,4 @@
-# Design rules (D-1 to D-14)
+# Design rules (D-1 to D-18)
 
 Why these exist: redesign churn is the most expensive failure in AI-built apps. An agent asked for
 "a modern design" fills every gap with the same defaults every other agent uses (the "AI slop" look),
@@ -77,3 +77,20 @@ Human Interface Guidelines, Material 3 and WCAG 2.2 for platform and accessibili
   The coding agent may polish without a spec change and lists every polish item in its report.
   **Design change** is anything new: a color, size, font, icon, component, layout or interaction the
   spec doesn't have. It goes into the spec first, with the owner's approval, then into code.
+
+## Make it make sense (added after Fridgy's Food detail review: every issue was in the spec, not the code)
+- **D-15 Say it once.** Each fact appears once per screen: no number repeated beside the metric that
+  already shows it, no label restating a heading. Each job has one control: no stepper beside an
+  action that does the same thing, no two buttons that reach the same place.
+- **D-16 Walk it with real data.** Before a spec is approved and again in every review, walk each
+  screen with edge data and write down exactly what it shows: dates today, tomorrow, next year and
+  last year (a date outside the current year shows its year); counts 0, 1, 2 and 4 digits; quantity
+  1 (singular units); the longest realistic name; every optional field missing (no date, no
+  nutrition, no brand, no photo). If the written result is confusing, the spec is wrong.
+- **D-17 Actions sit where the platform puts them.** One primary action per screen, in reach.
+  Destructive actions go at the end of the content or in a menu, always with a confirmation, never
+  floating beside or under the primary action. Edit opens editing; a screen doesn't also edit inline
+  unless the spec says why.
+- **D-18 Review the spec before the code.** Every new or changed screen gets a spec review (skill
+  `design-review`, spec mode: D-8, D-11, D-15 to D-17 on the written spec) and the owner settles the
+  findings before the coder starts. Fixing a sentence costs less than a build round.

@@ -3,7 +3,11 @@ name: design-review
 description: Review built UI against the design spec, the references and the anti-slop rules, with screenshots and a scored findings list, then sort fixes into polish versus design change. Use after any UI change, before asking the owner to approve a screen, and for a design pass over an existing app.
 ---
 
-# Design review (D-5 to D-14)
+# Design review (D-5 to D-18)
+
+Two modes. **Spec mode** (D-18) reviews the written spec for screens not built yet: run section 3
+items 3–8 and 10–11 against the text, and the D-16 walkthrough, then report. **Build mode** reviews
+built screens: everything below.
 
 Run this as a **fresh reviewer**, not the agent that built the screen (D-6). Read-only: report
 findings; fixes go back to the builder (M-7).
@@ -33,6 +37,9 @@ findings; fixes go back to the builder (M-7).
 7. **Copy** (D-11) and **motion** (D-12).
 8. **Taste log** (D-13): every past correction still holds.
 9. **Accessibility** (D-9); for depth, also run the `accessibility-auditor` role.
+10. **Say it once** (D-15): any fact shown twice, any two controls doing one job.
+11. **Real-data walkthrough** (D-16): write what each screen shows for the edge data list, including
+    dates outside the current year and quantity 1. **Action placement** (D-17).
 
 ## 4. Score and report
 Score 0–3 per area (0 broken, 1 weak, 2 good, 3 matches the reference). The score is input for the

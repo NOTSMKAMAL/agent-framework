@@ -94,7 +94,9 @@ default · D-4 one reference screen approved first · D-5 every round ends with 
 reference · D-6 the author never grades its own design; the owner approves · D-7 two rounds, then fix
 the spec instead · D-8 every state designed · D-9 accessibility floor · D-10 no AI-slop defaults ·
 D-11 copy is design · D-12 motion explains change · D-13 every correction goes into the Taste log ·
-D-14 polish (existing tokens) is allowed; anything new changes the spec first.
+D-14 polish (existing tokens) is allowed; anything new changes the spec first · D-15 say each
+fact once, one control per job · D-16 walk every screen with real edge data · D-17 actions where
+the platform puts them · D-18 review the spec before the code.
 
 **Security (SEC):** SEC-1 secrets only in a secret manager or git-ignored files · SEC-2 never reveal
 a secret value · SEC-3 prove a file is ignored before it holds a secret; check staged changes ·

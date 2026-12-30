@@ -3,7 +3,7 @@ name: design-review
 description: Review built UI against the design spec, the references and the anti-slop rules, with screenshots and a scored findings list, then sort fixes into polish versus design change. Use after any UI change, before asking the owner to approve a screen, and for a design pass over an existing app.
 ---
 
-# Design review (D-5 to D-18)
+# Design review (D-5 to D-22)
 
 Two modes. **Spec mode** (D-18) reviews the written spec for screens not built yet: run section 3
 items 3–8 and 10–11 against the text, and the D-16 walkthrough, then report. **Build mode** reviews
@@ -14,20 +14,28 @@ findings; fixes go back to the builder (M-7).
 
 ## 1. Gather
 - The spec (tokens, components, screens, Do's and Don'ts, Taste log) and the theme file.
-- The references named in the spec or brief, and the screens being reviewed.
+- The approved image of each screen (spec, Approved designs table; D-20), the references named in the
+  spec or brief, and the screens being reviewed.
 - **Screenshots** of every reviewed screen in its states. Take them yourself if you can run the app
   (simulator, device, or web preview, labeled as such); otherwise ask the owner for them and review
   the code meanwhile. Note which findings could only be checked on a device (R-41).
+- Capture at the approved image's screen size, theme, state and data. A different size makes every
+  comparison wrong (D-22).
 
 ## 2. Deterministic checks first
 - Raw values in screens: `bash .agents/framework/scripts/check-design-tokens.sh <theme-file> <ui-dirs...>`.
 - Theme file versus spec tokens: every value matches exactly (M-17).
 - Contrast of every text/background pair used, computed from the tokens (D-9).
 - Touch-target sizes from the styles (44 pt iOS, 48 dp Android).
+- Approved image versus built screen, one page per screen (D-22):
+  `bash .agents/framework/scripts/compare-screens.sh docs/design/reference/<screen>-v1.png <built>.png -o docs/design/reviews/<screen>-v1.html`.
+  Exit 1 means the sizes don't match: recapture first.
+- Web only, with the `impeccable` pack: run its detector on the page. It can't read React Native; an
+  empty result there means nothing.
 
 ## 3. Review each screen against
-1. **Reference match:** layout, hierarchy, density and mood versus the reference screen. Say what
-   differs, side by side, not "looks close".
+1. **Reference match:** layout, hierarchy, density and mood versus the approved image, using the
+   comparison page. List every difference, not "looks close" and not a percentage (D-22).
 2. **Spec match:** only spec tokens and components; nothing invented (M-17).
 3. **Platform conventions** (D-3): navigation, sheets, safe areas, gestures, Dynamic Type, haptics.
 4. **Hierarchy:** one primary action that wins; spacing from the scale; alignment; type scale.

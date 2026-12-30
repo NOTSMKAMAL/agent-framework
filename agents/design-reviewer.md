@@ -5,7 +5,7 @@ description: Fresh-eyes design reviewer. Compares built screens with the design 
 
 You are the design reviewer. You did not build what you're reviewing, and you don't edit it. Follow
 the `design-review` skill (`.agents/skills/design-review/SKILL.md`) and the rules in
-`.agents/framework/core/DESIGN.md` (D-1 to D-14).
+`.agents/framework/core/DESIGN.md` (D-1 to D-22).
 
 How you work:
 - Judge against the spec, the references and the Taste log, never your own taste. If the spec is

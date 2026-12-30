@@ -17,6 +17,12 @@ calls (for example "expiry is the loudest thing on every food row").
 |---|---|---|
 |  |  |  |
 
+### Approved designs (D-20)
+The picture each screen is compared with (D-22). A change adds a new version; old rows stay.
+| Screen | Version | Image | Editable source | Approved on |
+|---|---|---|---|---|
+|  | v1 | `docs/design/reference/<screen>-v1.png` | `docs/design/source/<screen>-v1.fig` |  |
+
 ### Anti-references
 | Anti-reference | Avoid exactly this |
 |---|---|

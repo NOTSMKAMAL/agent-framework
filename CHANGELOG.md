@@ -3,6 +3,22 @@
 Versions follow semver: a MAJOR bump changes or removes a rule ID or a file projects rely on; MINOR
 adds rules, skills or packs; PATCH fixes wording. Rule IDs are never reused.
 
+## 0.4.0 (2026-12-29)
+Design exploration: the owner picks from pictures before anything is built, and built screens are
+compared with the picture that was approved.
+- D-19 to D-22: three directions before one build; the repo, not the design tool, holds the approved
+  design; code from design tools is a picture; compare at the same size, without match percentages.
+- D-10 gains the newer AI-look defaults (cream backgrounds, italic serif headlines, nested cards, labels
+  above headings, and the fonts that replaced Inter).
+- New skill `design-explore`. `design-brief` now stops for the brief, then for the spec, with exploration
+  between. `design-review` works from the approved image.
+- New `scripts/compare-screens.sh`: one HTML page with side by side, slider and difference views. Refuses
+  to call different screen sizes comparable.
+- New packs `openpencil` and `impeccable` (detector only), both tested by hand at pinned versions.
+- DESIGN_SPEC gains an Approved designs table; REPORT and PROJECT templates updated to match.
+- Fixed: README and the `design-reviewer` role still said D-1 to D-14, so the reviewer was never pointed
+  at D-15 to D-18.
+
 ## 0.3.0 (2026-12-17)
 **Breaking:** M-5 now forbids every git write by agents (commit, push, merge, rebase, reset, stash,
 tag, branch create or delete), on any branch. Agents end each report with the exact commands and the

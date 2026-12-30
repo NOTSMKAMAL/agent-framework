@@ -43,6 +43,8 @@ context.
 | D-13 corrections become written rules; D-12 motion review | Emil Kowalski's skills (`learn-taste`, `review-animations`) — https://github.com/emilkowalski/skills (MIT) |
 | Spec section order and token-first spec | Google Labs DESIGN.md format — https://github.com/google-labs-code/design.md (Apache-2.0, alpha) |
 | D-3, D-8, D-9 | Apple Human Interface Guidelines; Material 3; WCAG 2.2 |
+| D-10 additions in v0.4.0 (cream backgrounds, italic serif headlines, nested cards, eyebrow labels, replacement fonts) | Impeccable 4.13.22 detector catalog (`detect --list-rules`), read 2026-12-29 |
+| D-19 to D-22 | Owner-supplied design-tool research (2026-12-29), cut down to what v0.3.0 lacked, then tested by hand |
 
 ## Reading list
 - CS 180 Lec 1–16 (UC Riverside, Qian Zhang)

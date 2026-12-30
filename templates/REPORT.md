@@ -34,8 +34,10 @@ Approach, and the alternative rejected:
 Rules touched, and how each is met (file:line), or "No sensitive paths touched."
 Security review needed before merge (SEC-14)? yes / no
 
-## 8. Design (UI changes only; D-5, D-13, D-14)
-- Screenshots of every changed screen and state, beside the reference (or "not captured" and why):
+## 8. Design (UI changes only; D-5, D-13, D-14, D-22)
+- Screenshots of every changed screen and state, and the comparison page for each approved screen (or
+  "not captured" and why):
+- Differences from the approved image, each labeled polish or design change:
 - Polish made without a spec change (each item, file:line):
 - Design changes needed (proposed spec edits, not made):
 - Taste log entries added:

@@ -34,14 +34,16 @@ the owner and agents are, and what each agent's lane is. Rule IDs never change o
   alone: no revert, stash, format or commit. List them in your report.
 
 ## Tasks and handoffs
-- **M-9 Every task starts from a brief** (`templates/TASK_BRIEF.md`): agent, branch, task, files in
-  scope, files out of scope, acceptance criteria, manual test steps. With no brief, write one
-  (skill `spec-first`) and stop for approval before editing.
-- **M-10 Gate 1 applies.** Stop for the owner's approval before touching anything in Project →
-  Sensitive paths or Off limits, or anything that crosses more than 3 modules, changes an interface
-  or schema, adds a dependency, or is irreversible.
-- **M-11 Every task ends with the standard report** (`templates/REPORT.md`), including the
-  security line and, where git is read-only, the files to stage.
+- **M-9 The brief matches the level** (levels are defined once, in the core block under "Size the task
+  first"). Small: none. Normal: a few lines in the reply (task, files, acceptance criteria), then carry
+  on. Risky: the full brief (`templates/TASK_BRIEF.md`, skill `spec-first`), then stop for approval. A
+  brief the owner already wrote counts at any level. Changed in 1.0.0; it used to require a brief and
+  approval for every task.
+- **M-10 Gate 1 applies to every Risky task.** Stop for the owner's approval before editing, however
+  small the edit.
+- **M-11 The report matches the level** (`templates/REPORT.md`): short form for Small and Normal, full form
+  for Risky. Both always state what was verified, what wasn't, the security line and the commands for
+  the owner (M-5). Changed in 1.0.0; it used to require all nine sections every time.
 - **M-12 Keep the Project section true.** If your change alters architecture, commands, known-issue
   status or how to run the app, update the Project section of AGENTS.md in the same branch.
 

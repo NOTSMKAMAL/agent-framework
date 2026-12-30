@@ -1,0 +1,5 @@
+{
+  "model": "sonnet",
+  "autoCompactWindow": 150000,
+  "bashOutputMaxChars": 10000
+}

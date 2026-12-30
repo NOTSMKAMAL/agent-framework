@@ -1,0 +1,3 @@
+# agent-framework usage defaults; see .agents/framework/core/USAGE.md
+model_reasoning_effort = "medium"
+model_auto_compact_token_limit = 150000

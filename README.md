@@ -15,6 +15,7 @@ core/CORE.md          The always-read rules. Installed as the managed block at t
 core/RULES.md         Multi-agent rules M-1 to M-17 (full text).
 core/SECURITY.md      Security rules SEC-1 to SEC-18 (full text).
 core/MCP_POLICY.md    Rules for connecting MCP servers (MCP-1 to MCP-9).
+core/USAGE.md         Usage rules U-1 to U-4, and the settings that keep sessions short.
 core/DESIGN.md        Design rules D-1 to D-22: brief first, three directions as pictures, no AI-slop
                       defaults, built screens compared with the approved image, corrections kept in
                       a Taste log.
@@ -24,7 +25,8 @@ reference/SOURCES.md  Which lecture each rule comes from.
 skills/               18 skills in the open Agent Skills format (SKILL.md).
 agents/               Reviewer roles: code, security, accessibility, design, reality check.
 templates/            PROJECT (the per-repo half of AGENTS.md), TASK_BRIEF, REPORT,
-                      REVIEW_CHECKLIST, DEBUG_LOG, ADR, DESIGN_BRIEF, DESIGN_SPEC.
+                      REVIEW_CHECKLIST, DEBUG_LOG, ADR, HANDOFF, DESIGN_BRIEF, DESIGN_SPEC,
+                      and agent-settings (usage defaults for Claude Code and Codex).
 scripts/              check-design-tokens.sh (raw colors outside the theme file),
                       compare-screens.sh (approved image versus built screen, one HTML page).
 packs/                Opt-in stack and service knowledge, plus a catalog of every tool and MCP
@@ -43,6 +45,8 @@ CLAUDE.md                 "@AGENTS.md": Claude Code loads the same rules
 .agents/skills/           skills for Codex, Gemini CLI, Cursor, VS Code
 .claude/skills/           the same skills for Claude Code
 .claude/agents/           reviewer roles as Claude Code subagents
+.claude/settings.json     usage defaults, only if the project had none (core/USAGE.md)
+.codex/config.toml        the same for Codex, only if the project had none
 .github/workflows/        verify.yml, security.yml
 .githooks/pre-commit      blocks secret files; runs gitleaks if installed
 ```
@@ -71,8 +75,11 @@ Then:
    verify and security checks must pass before merging.
 
 ## Daily use
-- Start any non-trivial task with a brief (skill **spec-first**, template `TASK_BRIEF.md`).
-- Agents end every task with the standard report (template `REPORT.md`).
+- Every task has a level. **Small** (nothing the program does changes): just done. **Normal**: a short brief
+  in the reply, then the work. **Risky** (accounts, money, user data, dependencies, schemas, more than 3
+  modules): full brief, and the agent waits for your approval.
+- Reports match the level: short for Small and Normal, full for Risky (template `REPORT.md`).
+- One task per session. To continue later or in another agent, ask for a handoff (template `HANDOFF.md`).
 - Changes to sensitive paths get a **security-review** by a different agent before merge.
 - New look or new app: **design-brief** → **design-explore** (you pick from three pictures) → spec →
   build → **design-review**. Install the `openpencil` and `impeccable` packs for it.

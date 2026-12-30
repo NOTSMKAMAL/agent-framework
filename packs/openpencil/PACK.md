@@ -59,7 +59,7 @@ Project config, not user-wide, so other projects don't get it (MCP-1). Claude Co
   }
 }
 ```
-Codex, `.codex/config.toml`:
+Codex, added to `.codex/config.toml`:
 ```toml
 [mcp_servers.open-pencil]
 command = "openpencil-mcp"

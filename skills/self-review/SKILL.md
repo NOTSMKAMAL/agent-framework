@@ -43,5 +43,6 @@ again? If yes, it was solved with a branch instead of an abstraction.
 Say which (R-11).
 
 ## Output
-Answer these explicitly in the report. "Looks good" is not a review. List anything you
+Risky: answer each one in the report. Normal: check each one, and report only problems found and
+anything unsure. Small: scope and evidence only. "Looks good" is not a review. List anything you
 chose not to fix as a named follow-up.

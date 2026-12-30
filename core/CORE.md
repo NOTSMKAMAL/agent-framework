@@ -57,6 +57,7 @@ At most 3 attempts per approach, then stop and re-diagnose (R-29).
 | init-project | Starting a new project with this framework |
 | release-check | Before a release, store submission or production deploy |
 | design-brief | Before any new design, redesign, or when the owner says a design "isn't it" |
+| design-explore | After the brief: three directions as pictures, owner picks, before any UI code |
 | design-review | After UI work and before asking the owner to approve a screen |
 
 ## Rules (IDs are stable; cite them, e.g. "R-7", "SEC-2")
@@ -96,7 +97,9 @@ the spec instead · D-8 every state designed · D-9 accessibility floor · D-10 
 D-11 copy is design · D-12 motion explains change · D-13 every correction goes into the Taste log ·
 D-14 polish (existing tokens) is allowed; anything new changes the spec first · D-15 say each
 fact once, one control per job · D-16 walk every screen with real edge data · D-17 actions where
-the platform puts them · D-18 review the spec before the code.
+the platform puts them · D-18 review the spec before the code · D-19 new look: three directions as
+pictures, owner picks · D-20 approved image and spec live in the repo, not the design tool · D-21 code
+from design tools is a picture, never pasted in · D-22 compare with the approved image at the same size.
 
 **Security (SEC):** SEC-1 secrets only in a secret manager or git-ignored files · SEC-2 never reveal
 a secret value · SEC-3 prove a file is ignored before it holds a secret; check staged changes ·

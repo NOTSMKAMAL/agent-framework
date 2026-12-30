@@ -1,4 +1,4 @@
-# Design rules (D-1 to D-18)
+# Design rules (D-1 to D-22)
 
 Why these exist: redesign churn is the most expensive failure in AI-built apps. An agent asked for
 "a modern design" fills every gap with the same defaults every other agent uses (the "AI slop" look),
@@ -11,6 +11,10 @@ catalog and platform modes; cook (MIT, Leonxlnx/cook) for the reference → stil
 owner approval loop; Emil Kowalski's skills (MIT) for turning corrections into rules ("learn-taste")
 and animation review; Google's DESIGN.md format (Apache-2.0) for the spec's section order; Apple
 Human Interface Guidelines, Material 3 and WCAG 2.2 for platform and accessibility floors.
+
+**The order for new design work:** brief (D-1) → three directions, owner picks (D-19) → approved image
+frozen in the repo (D-20) → spec (D-2) → spec review (D-18) → reference screen built (D-4) → compared
+with the approved image (D-22) → owner approves → spec LOCKED → the remaining screens.
 
 ## Decide before drawing
 - **D-1 No pixels before an approved design brief.** Before any visual work, the owner approves a
@@ -58,8 +62,12 @@ Human Interface Guidelines, Material 3 and WCAG 2.2 for platform and accessibili
   - emoji used as icons; mixed icon sets; a new font the spec didn't name
   - placeholder copy ("Welcome back!", "Unlock your potential", lorem ipsum), title-case everywhere
   - decorative 3D blobs, stock illustrations or mesh backgrounds the brief didn't ask for
+  - the "tasteful" defaults: a warm cream or beige background, an oversized italic serif headline
+  - cards inside cards; a hairline border plus a wide soft shadow on every card
+  - a tiny uppercase label or pill above every heading; numbered section labels; pulsing status dots
   For a new project the brief also picks a typeface deliberately; Inter, Roboto, Arial or the system
-  font "because it's the default" is a slop signal (a locked spec that chose one is fine).
+  font "because it's the default" is a slop signal, and so are its usual replacements (Geist, Space
+  Grotesk, Plus Jakarta Sans, Fraunces). A locked spec that chose one is fine.
 - **D-11 Copy is design.** Buttons are verbs ("Save item", not "Submit"); errors say what happened and
   what to do next; empty states say how to fill them; sentence case.
 - **D-12 Motion explains change.** Durations and curves come from the spec; every animation has a
@@ -94,3 +102,23 @@ Human Interface Guidelines, Material 3 and WCAG 2.2 for platform and accessibili
 - **D-18 Review the spec before the code.** Every new or changed screen gets a spec review (skill
   `design-review`, spec mode: D-8, D-11, D-15 to D-17 on the written spec) and the owner settles the
   findings before the coder starts. Fixing a sentence costs less than a build round.
+
+## Explore on a canvas, build from the repo
+- **D-19 Three directions before one build.** For a new product, a new visual identity or a major
+  redesign, draw the reference screen in three directions after the brief and before the spec (skill
+  `design-explore`). They differ in layout, hierarchy, type or interaction; one layout in three palettes
+  is one direction. They are pictures, never app code. The owner picks one or combines named parts.
+  A new screen the LOCKED spec doesn't cover needs one approved picture; polish, fixes and screens made
+  from existing components and layouts need none.
+- **D-20 The canvas is a workspace; the repo is the record.** A design is approved only once its exported
+  image is in the repo and its decisions are in the spec. The project must stay buildable if the design
+  tool disappears. An approved file is never edited or overwritten; changes make a new version. Design
+  tools get invented sample data only: no real users' data, secrets or production content.
+- **D-21 Generated design code is a picture.** HTML, CSS or components exported from a design tool show
+  what to build; they aren't pasted into the app. Rebuild from the project's components and theme tokens
+  (D-2), with tests (R-21). On a native app they also say nothing about safe areas, the keyboard,
+  gestures or performance: those come from D-3 and a device.
+- **D-22 Compare at the same size.** Before the owner sees a built screen, put it beside the approved
+  image at the same screen size, theme, state and data
+  (`.agents/framework/scripts/compare-screens.sh`). List every visible difference and label it polish or
+  design change (D-14). No match percentages: list what differs, never "close enough".

@@ -5,6 +5,9 @@ description: Turn what the owner wants into an approved design brief and a locke
 
 # Design brief (D-1, D-2, D-3)
 
+Two stops for the owner: the **brief** (end of step 2) and the **spec** (step 5). Between them,
+`design-explore` turns the brief into an approved picture.
+
 Goal: capture the owner's taste as checkable decisions **before** anything is drawn. Every question
 answered here is a round of redesign that won't happen later.
 
@@ -28,8 +31,14 @@ Fill `templates/DESIGN_BRIEF.md`. Required:
 If the owner can't answer one, offer 2–3 concrete options with a screenshot or short description and
 let them pick. Don't fill a gap with a default (that's where slop comes from, D-10).
 
+**Stop: the owner approves the brief.** Then, for a new product, a new visual identity or a major
+redesign, run `design-explore` (D-19) and come back to step 3 with the approved image. For anything
+smaller, that skill's step 1 says whether a picture is needed.
+
 ## 3. Turn the brief into the spec
 Write or update the design spec (template `templates/DESIGN_SPEC.md`):
+- Read values off the approved image and its source file, not from memory. The image goes in
+  the spec's Approved designs table (D-20).
 - Tokens with exact values. Check contrast pairs (D-9) by computing them, and say the ratios.
 - Components every screen is built from, with their states.
 - Per screen: layout, primary action, every state (D-8), copy (D-11), motion (D-12).
@@ -41,7 +50,7 @@ Write the edge-data walkthrough for every screen and run `design-review` in spec
 until each screen says each fact once, has one control per job, and reads clearly with real data.
 
 ## 5. Gate
-Stop for the owner's approval of the brief and spec. Status stays DRAFT until the reference screen
+Stop for the owner's approval of the spec. Status stays DRAFT until the reference screen
 is approved on screen (D-4, D-5); then the owner marks it LOCKED.
 
 ## Output

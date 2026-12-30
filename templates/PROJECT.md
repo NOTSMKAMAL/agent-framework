@@ -55,6 +55,8 @@ Never edited without explicit approval:
 
 ## Design (M-17)
 Design spec: <path, status (draft or LOCKED), or "none">
+Design folder: `docs/design/` with `explore/` (directions), `source/` (editable files), `reference/`
+(approved images), `reviews/` (comparison pages)
 
 ## MCP servers allowed (MCP-1)
 | Server | Scope | Mode | Why |

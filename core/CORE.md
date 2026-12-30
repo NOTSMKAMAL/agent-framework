@@ -39,7 +39,7 @@ every level. **Gate 2, every level:** no claim without a command that was actual
 ## Skills (`.agents/skills/<name>/SKILL.md`; open one when its moment comes)
 Before: spec-first, context-packet, modular-design · During: test-first, systematic-debugging,
 refactoring, scaling-performance · After: verify, static-analysis-gate, self-review, ship ·
-Sensitive path: security-review · UI: design-brief → design-explore → design-review ·
+Sensitive path: security-review · UI: design-brief → (owner's design app) → design-to-build → design-review ·
 Project: init-project, onboard-project, release-check.
 
 ## Rules (IDs are stable; cite them, e.g. "R-7", "SEC-2")
@@ -68,8 +68,9 @@ M-11 report sized to the level · M-12 keep the Project section true · M-13 use
 and lockfile · M-14 run the Project's verify commands before "done" · M-15 rules change only with owner
 approval · M-16 a second agent reviews escalations and sensitive paths · M-17 the design spec is locked.
 
-**Design (D-1 to D-22): before any UI work, open `core/DESIGN.md`.** Always: no pixels before an approved
-brief, only the spec's tokens, every state designed, screenshots each round, the owner approves.
+**Design (D-1 to D-22): before any UI work, open `core/DESIGN.md`.** Always: an approved brief first; the owner
+designs in the design app, so never draw candidates in the terminal (D-19); only the spec's tokens; every state
+designed; screenshots each round; the owner approves.
 
 **Usage (U):** U-1 one task per session, short handoff · U-2 fetch narrowly, summarize success, show
 failures in full · U-3 reuse check results only while nothing changed · U-4 pick model and effort at the

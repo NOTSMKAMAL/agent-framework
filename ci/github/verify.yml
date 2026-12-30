@@ -1,6 +1,8 @@
 # agent-framework: verify gate (SEC-17). Copied to .github/workflows/verify.yml by the installer.
-# Node projects. Reads the Node version from .node-version. Steps whose npm script doesn't exist
-# are skipped (--if-present); add the scripts to package.json so every gate actually runs.
+# Node projects. Reads the Node version from .node-version, .nvmrc or package.json "engines".
+# Before there is a package.json (a design-only or brand-new repo) the job passes and says it checked nothing.
+# Script names it runs: lint, typecheck (or type-check), test, build. A missing one gives a warning, because
+# a gate that silently doesn't run looks the same as one that passes.
 name: verify
 
 on:
@@ -21,18 +23,43 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Find the project
+        id: project
+        run: |
+          if [ ! -f package.json ]; then
+            echo "::notice::No package.json yet, so nothing was checked."
+            echo "node=" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ -f .node-version ]; then f=.node-version
+          elif [ -f .nvmrc ]; then f=.nvmrc
+          elif node -e 'process.exit(require("./package.json").engines?.node ? 0 : 1)'; then f=package.json
+          else echo "::error::Pin the Node version in .node-version (M-13)."; exit 1; fi
+          echo "node=$f" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
+        if: steps.project.outputs.node != ''
         with:
-          node-version-file: .node-version
+          node-version-file: ${{ steps.project.outputs.node }}
           cache: npm
       - name: Install from lockfile
+        if: steps.project.outputs.node != ''
         run: npm ci
       - name: Install functions from lockfile
         if: hashFiles('functions/package-lock.json') != ''
         run: npm ci --prefix functions
-      - name: Lint
-        run: npm run lint --if-present
-      - name: Type check
-        run: npm run typecheck --if-present
-      - name: Test
-        run: npm test --if-present
+      - name: Lint, type check, test, build
+        if: steps.project.outputs.node != ''
+        run: |
+          has() { node -e 'process.exit(require("./package.json").scripts?.[process.argv[1]] ? 0 : 1)' "$1"; }
+          status=0
+          for names in lint "typecheck type-check" test build; do
+            ran=0
+            for s in $names; do
+              if has "$s"; then
+                ran=1; echo "::group::npm run $s"
+                npm run "$s" || { status=1; echo "::error::npm run $s failed"; }
+                echo "::endgroup::"; break
+              fi
+            done
+            if [ "$ran" = 0 ]; then echo "::warning::No '${names%% *}' script in package.json, so that check did not run."; fi
+          done
+          exit $status

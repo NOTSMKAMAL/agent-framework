@@ -18,10 +18,21 @@ calls (for example "expiry is the loudest thing on every food row").
 |  |  |  |
 
 ### Approved designs (D-20)
-The picture each screen is compared with (D-22). A change adds a new version; old rows stay.
-| Screen | Version | Image | Editable source | Approved on |
-|---|---|---|---|---|
-|  | v1 | `docs/design/reference/<screen>-v1.png` | `docs/design/source/<screen>-v1.fig` |  |
+The picture each screen is compared with (D-22). One row per size. A change adds a new version; old rows stay.
+| Screen | Size | Version | Image | Editable source | Approved on |
+|---|---|---|---|---|---|
+|  |  | v1 | `docs/design/reference/<screen>-v1.png` | `docs/design/source/<screen>-v1.fig` |  |
+
+### Not in the picture
+What the design doesn't show, with the answer the owner approved (skill `design-to-build`, step 4).
+| Question | Answer | Approved |
+|---|---|---|
+| Other screen sizes, and where the layout changes |  |  |
+| What stays fixed, what scrolls |  |  |
+| Hover, focus, pressed |  |  |
+| Where each link and button goes |  |  |
+| Loading, empty, error, long text |  |  |
+| Placeholder images: who supplies them |  |  |
 
 ### Anti-references
 | Anti-reference | Avoid exactly this |
@@ -39,7 +50,7 @@ Contrast pairs actually used (computed, D-9):
 |  |  |  |  |
 
 ## 3. Typography
-| Role | Family | Size / line height | Weight | Notes |
+| Role | Family (and where it ships from) | Size / line height | Weight | Notes |
 |---|---|---|---|---|
 |  |  |  |  |  |
 Dynamic Type behavior:

@@ -57,8 +57,9 @@ Never edited without explicit approval:
 
 ## Design (M-17)
 Design spec: <path, status (draft or LOCKED), or "none">
-Design folder: `docs/design/` with `explore/` (directions), `source/` (editable files), `reference/`
-(approved images), `reviews/` (comparison pages)
+Brief: `docs/design/DESIGN_BRIEF.md`. Design app: <OpenPencil, or other>
+Design folder: `docs/design/` with `source/` (the finished design files), `reference/` (approved pictures),
+`reviews/` (built screens and comparison pages)
 
 ## MCP servers allowed (MCP-1)
 | Server | Scope | Mode | Why |

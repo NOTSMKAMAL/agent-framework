@@ -77,6 +77,12 @@ for dest in "$P/.agents/skills" "$P/.claude/skills"; do
   done
 done
 note "skills -> .agents/skills/ and .claude/skills/"
+# Skills this framework used to install and has since replaced; left behind, they would give old instructions.
+for old in design-explore; do
+  for dest in "$P/.agents/skills" "$P/.claude/skills"; do
+    if [ -d "$dest/$old" ]; then run rm -rf "${dest:?}/$old"; note "removed retired skill ${dest#"$P/"}/$old"; fi
+  done
+done
 
 # 3. Reviewer agents for Claude Code (other agents read them from .agents/framework/agents/)
 run mkdir -p "$P/.claude/agents"

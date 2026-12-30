@@ -13,7 +13,7 @@ Run this as a **fresh reviewer**, not the agent that built the screen (D-6). Rea
 findings; fixes go back to the builder (M-7).
 
 ## 1. Gather
-- The spec (tokens, components, screens, Do's and Don'ts, Taste log) and the theme file.
+- The spec (tokens, components, screens, Not in the picture, Do's and Don'ts, Taste log) and the theme file.
 - The approved image of each screen (spec, Approved designs table; D-20), the references named in the
   spec or brief, and the screens being reviewed.
 - **Screenshots** of every reviewed screen in its states. Take them yourself if you can run the app
@@ -28,8 +28,9 @@ findings; fixes go back to the builder (M-7).
 - Contrast of every text/background pair used, computed from the tokens (D-9).
 - Touch-target sizes from the styles (44 pt iOS, 48 dp Android).
 - Approved image versus built screen, one page per screen (D-22):
-  `bash .agents/framework/scripts/compare-screens.sh docs/design/reference/<screen>-v1.png <built>.png -o docs/design/reviews/<screen>-v1.html`.
-  Exit 1 means the sizes don't match: recapture first.
+  `bash .agents/framework/scripts/compare-screens.sh docs/design/reference/<screen>-v1.png <built>.png -o docs/design/reviews/<screen>-v1.html`,
+  with `--page` for a web page that scrolls. Exit 1 means the sizes don't match: recapture first. How to capture
+  a web page, and how to run this on Windows, is in `design-to-build` step 5.
 - Web only, with the `impeccable` pack: run its detector on the page. It can't read React Native; an
   empty result there means nothing.
 

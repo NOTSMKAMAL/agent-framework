@@ -23,6 +23,7 @@ function ConvertTo-BashPath([string]$p) {
 }
 $script = ConvertTo-BashPath (Join-Path $PSScriptRoot "install.sh")
 $argsOut = @()
-foreach ($a in $args) { $argsOut += (ConvertTo-BashPath $a) }
+# PowerShell turns an unquoted a,b into a list; join it again so --packs a,b works with or without quotes.
+foreach ($a in $args) { $argsOut += (ConvertTo-BashPath (@($a) -join ',')) }
 & $bash $script @argsOut
 exit $LASTEXITCODE

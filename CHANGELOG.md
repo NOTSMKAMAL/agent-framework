@@ -3,6 +3,36 @@
 Versions follow semver: a MAJOR bump changes or removes a rule ID or a file projects rely on; MINOR
 adds rules, skills or packs; PATCH fixes wording. Rule IDs are never reused.
 
+## 2.0.0 (2026-12-29)
+Design moves out of the terminal: questions in a chat, design in OpenPencil, code in the terminal. Set by the
+owner after the first real project, where terminal-made designs failed.
+**Breaking** (rule meaning changed, approved by the owner):
+- D-19: was "three directions before one build", drawn by an agent. Now the owner designs in the design app
+  with an agent, and terminal agents don't draw candidates.
+- Skill `design-explore` is retired. The installer removes it from projects on update.
+
+Added:
+- `templates/CHAT_START.md`: questions any chat AI asks before a project, ending in a project brief, a design
+  brief and the first design prompt.
+- `templates/CANVAS_RULES.md`: standing rules for the design app, pasted once into its settings.
+- Skill `design-to-build`: freezes the finished design, reads exact values from the file, settles what a picture
+  can't show, stops once for approval, then builds and compares.
+- DESIGN_SPEC gains "Not in the picture"; DESIGN_BRIEF gains Content and Taste log.
+
+Changed:
+- D-1 needs 2–3 references in words; images are attached in the design app. D-7's two-round limit is for built
+  screens only. The owner's own references and edits override the D-10 list. Reference images stay out of the repo.
+- `design-brief` covers only the brief; the spec moved to `design-to-build`.
+- Pack `openpencil` rewritten around the app, with its setup and "update needed" fix.
+
+Fixed (found by running the later steps before a project reached them):
+- `verify.yml` and `security.yml` failed on a repo with no code yet. They now pass and say nothing was checked.
+- `verify.yml` skipped a missing or differently named script without a word. It now accepts `type-check`, reads
+  `.nvmrc` and `engines`, runs `build`, and warns about each check that didn't run.
+- `compare-screens.sh` couldn't compare a scrolling web page, and showed desktop designs at phone width. New `--page`.
+- `install.ps1`: an unquoted `--packs a,b` arrived as "a b" and was rejected.
+- `init-project` read none of the owner's earlier answers and didn't name the scripts CI runs.
+
 ## 1.0.0 (2026-12-29)
 Less process for small work, shorter sessions, one definition of how much process a task needs.
 **Breaking** (rule meanings changed, approved by the owner):

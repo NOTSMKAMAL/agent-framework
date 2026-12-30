@@ -16,8 +16,8 @@ core/RULES.md         Multi-agent rules M-1 to M-17 (full text).
 core/SECURITY.md      Security rules SEC-1 to SEC-18 (full text).
 core/MCP_POLICY.md    Rules for connecting MCP servers (MCP-1 to MCP-9).
 core/USAGE.md         Usage rules U-1 to U-4, and the settings that keep sessions short.
-core/DESIGN.md        Design rules D-1 to D-22: brief first, three directions as pictures, no AI-slop
-                      defaults, built screens compared with the approved image, corrections kept in
+core/DESIGN.md        Design rules D-1 to D-22: brief first, the owner designs in a design app, no AI-slop
+                      defaults, built screens compared with the finished design, corrections kept in
                       a Taste log.
 reference/CS180.md    Full CS180 framework: R-1 to R-41, workflow, quality, testing, architecture,
                       debugging, git, structural oracles, Definition of Done.
@@ -25,7 +25,8 @@ reference/SOURCES.md  Which lecture each rule comes from.
 skills/               18 skills in the open Agent Skills format (SKILL.md).
 agents/               Reviewer roles: code, security, accessibility, design, reality check.
 templates/            PROJECT (the per-repo half of AGENTS.md), TASK_BRIEF, REPORT,
-                      REVIEW_CHECKLIST, DEBUG_LOG, ADR, HANDOFF, DESIGN_BRIEF, DESIGN_SPEC,
+                      REVIEW_CHECKLIST, DEBUG_LOG, ADR, HANDOFF, DESIGN_BRIEF, DESIGN_SPEC, CHAT_START
+                      (questions for a chat app), CANVAS_RULES (pasted into the design app),
                       and agent-settings (usage defaults for Claude Code and Codex).
 scripts/              check-design-tokens.sh (raw colors outside the theme file),
                       compare-screens.sh (approved image versus built screen, one HTML page).
@@ -34,6 +35,17 @@ packs/                Opt-in stack and service knowledge, plus a catalog of ever
 ci/                   GitHub Actions (verify, security) and a pre-commit secret hook.
 install/              Installer (install and update) for macOS, Linux, WSL and Windows.
 ```
+
+## A new project, start to finish
+| Step | Where | What you do | What you get |
+|---|---|---|---|
+| 1. Decide | Any chat app | Attach `templates/CHAT_START.md`, say what you want, answer questions | Project brief, design brief, first design prompt |
+| 2. Design | OpenPencil | Paste the prompt, attach images you like and one to avoid, edit by hand until it's finished | One design file per screen |
+| 3. Set up | Terminal | Run the installer, save the briefs, ask for **init-project** | A repo with working checks |
+| 4. Build | Terminal | "The design is finished. Use design-to-build." Approve once, then compare | The built screen beside your design |
+| 5. Review | Terminal, a different agent | Ask for **design-review** | Findings, then the next screens |
+
+You run every git command. No screens? Skip steps 2 and 5. Setup of the design app: `packs/openpencil/PACK.md`.
 
 ## How a project uses it
 After installing, a project has:
@@ -81,8 +93,8 @@ Then:
 - Reports match the level: short for Small and Normal, full for Risky (template `REPORT.md`).
 - One task per session. To continue later or in another agent, ask for a handoff (template `HANDOFF.md`).
 - Changes to sensitive paths get a **security-review** by a different agent before merge.
-- New look or new app: **design-brief** → **design-explore** (you pick from three pictures) → spec →
-  build → **design-review**. Install the `openpencil` and `impeccable` packs for it.
+- New look or new screen: design it in OpenPencil, then **design-to-build** in the terminal. Agents in the
+  terminal don't draw designs. Install the `openpencil` pack (and `impeccable` for websites).
 - Before a release: skill **release-check**.
 - Cite rules by ID to correct behavior: "R-7, stay in scope", "SEC-2, don't print that".
 

@@ -38,9 +38,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version-file: .node-version
+          node-version: lts/*   # only runs npm audit, so it doesn't need the project's version
       - name: Audit app dependencies
+        if: hashFiles('package-lock.json') != ''
         run: npm audit --audit-level=high
+      - name: Say so when there is nothing to audit
+        if: hashFiles('package-lock.json') == ''
+        run: |
+          if [ -f package.json ]; then echo "::error::package.json has no package-lock.json; commit it (M-13)."; exit 1; fi
+          echo "::notice::No package.json yet, so no dependencies were audited."
       - name: Audit functions dependencies
         if: hashFiles('functions/package-lock.json') != ''
         run: npm audit --audit-level=high --prefix functions

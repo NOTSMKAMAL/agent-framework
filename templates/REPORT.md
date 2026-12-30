@@ -1,5 +1,26 @@
 # Report: <task>
 
+> Pick the form that matches the task's level (core block, "Size the task first"; M-11).
+> Results are real output (R-11). A result reused from earlier says so (U-3).
+
+# Short form (Small and Normal)
+
+**Level:**   **Branch:**
+
+- **Changed:** <files, what and why, one line each>
+- **Verified:** <command → result, with before and after test counts>
+- **Not verified:** <screen or step, action, expected result; or "nothing outstanding">
+- **Security:** <SEC rules touched and how they're met; or "no sensitive paths touched">
+- **UI** (only if UI changed): <screenshots, comparison page, polish made, Taste log entries>
+- **Notes** (only if any): <debt created, others' changes seen, other-lane issues, design changes to propose>
+- **Commands for the owner:** the exact `git add`, `git commit` and `git push` lines (M-5)
+
+Never leave out Not verified or Security. Skip the lines marked "only if" when they're empty.
+
+---
+
+# Full form (Risky)
+
 **Agent:**  **Branch:**  **Base:** <default branch @ commit>
 
 ## 1. Files changed

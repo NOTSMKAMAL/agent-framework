@@ -1,5 +1,8 @@
 # Task Brief
 
+> For Risky tasks and larger Normal ones (M-9). A Normal task usually needs only Task, Scope and Acceptance
+> criteria, written in the reply.
+
 **Date:**
 **Requested by:**
 **Agent:** <who does it>  **Branch:** `<agent>/<task>` (M-1)

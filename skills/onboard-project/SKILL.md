@@ -18,6 +18,8 @@ file is unignored, which you report first).
    what it is, team and lanes (ask the owner if unknown), commands, environment versions,
    architecture table, data flow, invariants, sensitive paths, off-limits files, design spec location,
    allowed MCP servers, known issues and debt, rule overrides.
+   Keep the Project section under about 100 lines: every agent reads it on every task. Longer architecture
+   notes, history and finished issues go in `docs/`, with a link and one line on when to open them.
 4. **Every fact needs evidence.** Cite the file it came from. Anything you can't confirm goes under
    Open questions; never guess (R-12).
 5. Carry over project knowledge from older agent files into the Project section, then list those
@@ -28,5 +30,5 @@ file is unignored, which you report first).
 7. Run the verify commands you found and record whether they actually work today (M-14).
 
 ## Report
-The standard report, plus: a table of facts with their source files, open questions, older agent
+The full report, plus: a table of facts with their source files, open questions, older agent
 files found, security findings, and which verify commands pass or fail right now.

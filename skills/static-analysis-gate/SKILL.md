@@ -33,6 +33,7 @@ Rationale: models default to mega-functions and untyped escapes. A four-paramete
 is already a signal that it is doing several jobs.
 
 ## What to run
+If `verify` already ran lint and types on this exact state, cite it (U-3) and run only what it didn't cover.
 - **Python**: `ruff` (lint + format), `mypy`/`pyright` (types), `bandit` or `semgrep` (security).
 - **JS/TS**: `eslint`, `tsc --noEmit`, `semgrep`.
 - Whatever the repo already configures — read `package.json` / `pyproject.toml` first (R-4).

@@ -7,8 +7,13 @@ description: Run the full verification gate (targeted tests, module and full sui
 
 No claim without a command behind it (R-11). This skill reports; it does not fix anything unless asked.
 
+## Reuse or run (U-3)
+If these checks already ran on this exact state, cite that result instead of running them again. The state
+is the same only if no code, test, configuration, dependency or environment changed since. A docs-only edit
+cancels only docs checks. If unsure, run them. Never reuse another agent's results in a review.
+
 ## Procedure
-Use the commands in the project's AGENTS.md → Commands. Run, in order, and record actual output:
+Run the checks that apply: a Small docs change doesn't need the app's test suite; say so. Use the commands in the project's AGENTS.md → Commands. Run, in order, and record actual output:
 
 1. Targeted tests for the changed behavior.
 2. The affected module's tests.
@@ -20,7 +25,7 @@ Use the commands in the project's AGENTS.md → Commands. Run, in order, and rec
    screen or step, action, expected result (R-41).
 
 ## Report
-- Before and after pass counts.
-- Every failure in full; never summarize a failure away.
+- Before and after pass counts. For passing runs, counts are enough; use the quiet flags (U-2).
+- Every failure and warning in full; never summarize a failure away.
 - Anything suppressed or skipped. This should be nothing (R-15); if something is, say who decided it.
 - What remains unverified, and why.

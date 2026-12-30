@@ -2,6 +2,8 @@
 
 > The part of AGENTS.md the framework can't know. Every fact cites its source file. Keep it true
 > (M-12). Anything unconfirmed goes under Open questions, never guessed (R-12).
+> Keep it under about 100 lines: every agent reads it on every task. Move long notes, history and fixed
+> issues to `docs/` and link them with one line on when to open them. Delete rows that don't apply.
 
 ## What it is
 One paragraph: what the system does, for whom, and its current goal (for example "v1: ship to the
@@ -15,7 +17,7 @@ App Store").
 | <agent> | Planner and reviewer | Briefs, reviews, fix prompts | <agent>/ |
 | <agent> | Security reviewer / escalation | Reviews sensitive paths; takes over after 3 failed attempts | <agent>/ |
 
-Git: <can agents commit to their own branches, or is git read-only for them?>
+Git: read-only for agents; the owner runs every write (M-5).
 
 ## Commands (M-14)
 - Install (from lockfile):
@@ -46,7 +48,7 @@ Things that must always hold:
 -
 
 ## Sensitive paths (SEC-14, Gate 1)
-Changes here need owner approval before editing and a security review before merge:
+Any change here is Risky: owner approval before editing, security review before merge:
 -
 
 ## Off limits

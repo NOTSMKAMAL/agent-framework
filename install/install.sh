@@ -6,8 +6,9 @@
 # Install: copies the framework into <project>/.agents/framework, skills into .agents/skills (Codex,
 # Gemini CLI, Cursor, VS Code) and .claude/skills (Claude Code), reviewer agents into .claude/agents,
 # writes the managed core block at the top of AGENTS.md, makes CLAUDE.md import AGENTS.md, points
-# Gemini CLI at AGENTS.md, adds CI workflows and a pre-commit hook, and adds secret patterns to
-# .gitignore. Never touches source code. Backs up any file it replaces as <file>.bak.
+# Gemini CLI at AGENTS.md, adds usage defaults for Claude Code and Codex if the project has no settings
+# file for them, adds CI workflows and a pre-commit hook, and adds secret patterns to .gitignore.
+# Never touches source code. Backs up any file it replaces as <file>.bak.
 # Update (--update): refreshes framework files, skills and the managed AGENTS.md block only; the
 # Project section and project-edited files are left alone. Packs default to the ones installed before.
 set -euo pipefail
@@ -136,6 +137,15 @@ elif ! grep -q 'AGENTS.md' "$G"; then
   note "ACTION: add \"context\": {\"fileName\": [\"AGENTS.md\", \"GEMINI.md\"]} to .gemini/settings.json"
 fi
 
+# 6b. Usage defaults (core/USAGE.md): written only when the file doesn't exist; never merged or replaced
+usage_file() { # usage_file <template> <target> <key that shows it's already set>
+  local t="$P/$2"
+  if [ ! -f "$t" ]; then run mkdir -p "$(dirname "$t")"; run cp "$SRC/templates/agent-settings/$1" "$t"; note "usage defaults -> $2"
+  elif ! grep -q "$3" "$t"; then note "ACTION: $2 exists; add the usage settings listed in .agents/framework/core/USAGE.md"; fi
+}
+usage_file claude-settings.json .claude/settings.json autoCompactWindow
+usage_file codex-config.toml .codex/config.toml model_auto_compact_token_limit
+
 # 7. CI workflows and pre-commit hook (managed files carry an 'agent-framework' header)
 if [ $CI -eq 1 ]; then
   run mkdir -p "$P/.github/workflows" "$P/.githooks"
@@ -172,6 +182,14 @@ if [ $DRY -eq 0 ]; then
     echo "date=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
     echo "source_commit=$(git -C "$SRC" rev-parse --short HEAD 2>/dev/null || echo unknown)"
   } > "$FW/INSTALLED"
+fi
+
+# 10. Size check: every agent reads AGENTS.md on every task, and Codex stops reading at 32 KiB by default
+if [ -f "$A" ]; then
+  lines=$(wc -l < "$A" | tr -d ' '); bytes=$(wc -c < "$A" | tr -d ' ')
+  note "AGENTS.md is $lines lines, $bytes bytes"
+  if [ "$bytes" -gt 32768 ]; then note "WARNING: over 32768 bytes; Codex will cut it off. Move Project details to docs/ and link them."
+  elif [ "$lines" -gt 220 ]; then note "NOTE: over 220 lines. Move long Project notes to docs/ and link them (templates/PROJECT.md)."; fi
 fi
 
 echo

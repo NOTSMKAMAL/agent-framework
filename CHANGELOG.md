@@ -3,6 +3,33 @@
 Versions follow semver: a MAJOR bump changes or removes a rule ID or a file projects rely on; MINOR
 adds rules, skills or packs; PATCH fixes wording. Rule IDs are never reused.
 
+## 1.0.0 (2026-12-29)
+Less process for small work, shorter sessions, one definition of how much process a task needs.
+**Breaking** (rule meanings changed, approved by the owner):
+- Three task levels, defined only in CORE: Small, Normal, Risky. Risk beats size.
+- M-9: the brief matches the level. Only Risky tasks wait for approval; before, every task did, which
+  contradicted CORE and `spec-first`.
+- M-10: Gate 1 is the approval step for Risky tasks. Its list now names everything SEC-14 always treats as
+  sensitive (server functions, data rules, CI, app and build config, `.gitignore`), because Normal tasks no
+  longer wait for approval.
+- M-11: short report for Small and Normal, full report for Risky.
+
+Added:
+- `core/USAGE.md`, U-1 to U-4: one task per session, fetch narrowly, reuse results only while nothing changed,
+  choose model and effort at the start.
+- Usage defaults for Claude Code and Codex (`templates/agent-settings/`). The installer writes them only if
+  the project has no such file, and prints what to add otherwise.
+- `templates/HANDOFF.md`. Installer reports the size of AGENTS.md and warns near Codex's limit.
+- `security-reviewer` runs on the strongest standard model in Claude Code, whatever the session uses.
+
+Changed:
+- CORE went from 141 to 105 lines. Design rules are now a pointer to `core/DESIGN.md`; the skills table is a
+  short list, since agents already load skill descriptions. No SEC rule was removed or weakened.
+
+Fixed:
+- PROJECT template still asked whether agents may commit (M-5 settled that in 0.3.0).
+- `init-project` pointed at a CI folder that isn't installed.
+
 ## 0.4.0 (2026-12-29)
 Design exploration: the owner picks from pictures before anything is built, and built screens are
 compared with the picture that was approved.

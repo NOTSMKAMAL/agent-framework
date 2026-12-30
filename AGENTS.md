@@ -6,8 +6,11 @@ This repository is the framework, not a project that uses it. Agents editing it 
 - **Rule IDs are permanent.** Never renumber, reuse or silently delete an R, M, SEC or MCP rule.
   Retire one by marking it "(retired: reason, version)". Changing a rule's meaning is a MAJOR version bump.
 - **Keep the always-read core lean.** `core/CORE.md` is loaded by every agent on every task. Detail
-  goes in `core/*.md`, `reference/`, skills or packs. Measure: `wc -l core/CORE.md` should stay
-  under about 160 lines.
+  goes in `core/*.md`, `reference/`, skills or packs. Measure: `wc -lc core/CORE.md` should stay
+  under about 110 lines and 8,000 bytes. A new line there replaces an old one.
+- **A new rule has to earn its place.** Add one only if the failure happened more than once and a script,
+  a setting or an existing skill can't prevent it. Task levels are defined only in `core/CORE.md`; other
+  files refer to them and never restate the list.
 - **Agent-neutral wording.** Say "the agent", not a product name, except where a tool genuinely
   differs (file locations, config formats). Skills follow the Agent Skills spec: the folder name
   matches `name:` in SKILL.md, and `description` says when to use it.

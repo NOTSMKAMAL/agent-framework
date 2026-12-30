@@ -1,6 +1,6 @@
 ---
 name: spec-first
-description: Turn a code request into a written Task / Scope / Constraints / Acceptance Criteria brief before any edit. Use at the start of any feature, refactor, or multi-file change, and whenever a request is ambiguous.
+description: Turn a code request into a written Task / Scope / Constraints / Acceptance Criteria brief before any edit. Use for Risky tasks, larger Normal ones, and whenever a request is ambiguous.
 ---
 
 # Spec-First Task Brief (S-1)
@@ -9,9 +9,11 @@ Most agent failures are unasked requirements, not model errors. A prompt is a
 lightweight requirements artifact — write it down before editing.
 
 ## When to use
-- Any new feature, behavior change, or change touching more than one file.
-- Any request where two readings would produce materially different systems.
-- Skip for typos, comment fixes, and single-constant changes (R-30).
+The levels are defined in the core block of AGENTS.md ("Size the task first").
+- **Risky:** the full procedure below, then stop for the owner's approval (Gate 1).
+- **Normal:** steps 1, 2 and 4 as a few lines in your reply, then carry on without waiting.
+- **Small:** skip this skill.
+- Any level: if two readings would produce materially different systems, ask first (step 6).
 
 ## Procedure
 
@@ -44,5 +46,5 @@ Strong:
 The second version is an engineering artifact. It also produces the test list for free.
 
 ## Output
-Write the brief into the response (and into the PR body for multi-step work) before the
-first edit. Use `.agents/framework/templates/TASK_BRIEF.md`.
+Write the brief into the response before the first edit. Risky tasks use
+`.agents/framework/templates/TASK_BRIEF.md`, and the brief also goes into the PR body.

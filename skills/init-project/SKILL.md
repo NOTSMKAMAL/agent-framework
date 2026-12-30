@@ -25,7 +25,7 @@ tests, lint, types, secret scanning and dependency audit run in CI.
    build output and dependencies. Verify with `git check-ignore -v` (SEC-3).
 4. `.env.example` listing variable **names** only.
 5. Scaffold the stack the pack describes, with one passing test, lint and type check configured.
-6. CI from `.agents/framework/ci/`: verify workflow (install from lockfile, test, lint, types) and
+6. CI in `.github/workflows/` (the installer adds both files): verify workflow (install from lockfile, test, lint, types) and
    security workflow (secret scan, dependency audit). Pin action versions (SEC-12).
 7. Ask the owner to protect the default branch on the host (require the CI checks to pass, no direct
    pushes). Agents can't and shouldn't change repo settings (SEC-13).

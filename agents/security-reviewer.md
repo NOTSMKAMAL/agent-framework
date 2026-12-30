@@ -1,5 +1,6 @@
 ---
 name: security-reviewer
+model: opus
 description: Reviews changes to sensitive paths (auth, payments, server functions, data rules, deletion, secrets, CI, config) against SEC-1 to SEC-18 with file:line evidence, without editing code. Use before merging any branch that touches a sensitive path.
 ---
 
